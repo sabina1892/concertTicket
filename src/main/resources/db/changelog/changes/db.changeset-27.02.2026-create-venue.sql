@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS seat (
     );
 
 CREATE TABLE IF NOT EXISTS booking (
-                                       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     total_amount DECIMAL(19, 2) NOT NULL,
     payment_type VARCHAR(50) NOT NULL,
     booking_status VARCHAR(50) NOT NULL,
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS booking (
     );
 
 CREATE TABLE IF NOT EXISTS ticket (
-                                      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     ticket_number VARCHAR(255) UNIQUE NOT NULL,
     attendance_age INTEGER,
     booking_id UUID NOT NULL,
@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS ticket (
     );
 
 CREATE TABLE IF NOT EXISTS users_tokens (
-                                            id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     token VARCHAR(255) UNIQUE NOT NULL,
     token_type VARCHAR(50) NOT NULL,
     user_id UUID NOT NULL UNIQUE,
@@ -121,11 +121,10 @@ CREATE TABLE IF NOT EXISTS users_tokens (
     ON DELETE CASCADE
     );
 
--- 3. Many-to-Many Əlaqə Cədvəlləri
 CREATE TABLE IF NOT EXISTS users_favorites (
-                                               user_id UUID,
-                                               concert_id UUID,
-                                               PRIMARY KEY (user_id, concert_id),
+    user_id UUID,
+    concert_id UUID,
+    PRIMARY KEY (user_id, concert_id),
     CONSTRAINT fk_fav_user
     FOREIGN KEY (user_id)
     REFERENCES users(id)
@@ -137,9 +136,9 @@ CREATE TABLE IF NOT EXISTS users_favorites (
     );
 
 CREATE TABLE IF NOT EXISTS booking_seats (
-                                             booking_id UUID,
-                                             seat_id UUID,
-                                             PRIMARY KEY (booking_id, seat_id),
+    booking_id UUID,
+    seat_id UUID,
+    PRIMARY KEY (booking_id, seat_id),
     CONSTRAINT fk_bs_booking
     FOREIGN KEY (booking_id)
     REFERENCES booking(id)
