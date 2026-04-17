@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: initial
+      author: admin
+      changes: []
+
+  - changeSet:
+      id: create_venues_table
+      author: Sabina
+      changes:
+        - sqlFile:
+            path: db/changelog/changes/db.changeset-27.02.2026-create-venue.sql
+            endDelimiter: ";"
+            splitStatements: true
+            stripComments: true
